@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Покана за 7-мия рожден ден на Ивайло!</title>
+   
+    <!-- Зареждане на Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <!-- Модерни кирилски шрифтове с комикс/екшън характер -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&family=Russo+One&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-hero: 'Russo One', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: radial-gradient(circle at 50% 15%, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-hero {
+            font-family: var(--font-hero);
+        }
+
+        /* Комикс халфтон текстура за фон на страницата */
+        .comic-halftone-bg {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+        }
+
+        /* Основна супергеройска картичка */
+        .hero-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            box-shadow:
+                0 24px 50px -12px rgba(0, 0, 0, 0.78),
+                0 0 0 3px #dc2626,
+                0 0 0 6px #0f172a,
+                0 0 28px rgba(220, 38, 38, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-name-shadow {
+            text-shadow: 2px 3px 0px #0f172a, 0 0 18px rgba(37, 99, 235, 0.35);
+        }
+
+        /* Нощен градски силует и екшън фон в горната част */
+        .hero-header-bg {
+            background:
+                radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.38) 0%, rgba(29, 78, 216, 0.25) 45%, rgba(2, 6, 23, 0.95) 85%),
+                linear-gradient(180deg, #020617 0%, #0f172a 60%, #1e1b4b 100%);
+            position: relative;
+        }
+
+        /* Комикс диагонален срез на хедъра */
+        .hero-header-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+        }
+
+        /* Анимации за реалистичния Спайдърмен */
+        @keyframes heroHover {
+            0%, 100% {
+                transform: translateY(0px) rotate(-1.2deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(1.2deg);
+            }
+        }
+
+        .spidey-action-rig {
+            transform-origin: 224px 0px;
+            animation: heroHover 3.2s ease-in-out infinite;
+        }
+
+        /* Анимация на изстрелващите се лепкави паяжини от ръцете */
+        @keyframes webBlastStrike {
+            0% {
+                stroke-dashoffset: 220;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            35% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+            82% {
+                stroke-dashoffset: 0;
+                opacity: 0.96;
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 0;
+            }
+        }
+
+        @keyframes stickyWebStretch {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.04) translateY(1.5px); }
+        }
+
+        .web-beam {
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            opacity: 0;
+        }
+
+        .web-firing .web-beam {
+            animation: webBlastStrike 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .web-firing .sticky-web-group {
+            animation: stickyWebStretch 0.85s ease-in-out infinite;
+        }
+
+        @keyframes webImpactBurst {
+            0% { transform: scale(0.1) rotate(-12deg); opacity: 0; }
+            25% { transform: scale(1.15) rotate(0deg); opacity: 1; }
+            80% { transform: scale(1.02) rotate(2deg); opacity: 0.95; }
+            100% { transform: scale(0.95) rotate(4deg); opacity: 0; }
+        }
+
+        .web-impact-net {
+            transform-origin: center;
+            transform-box: fill-box;
+            opacity: 0;
+        }
+
+        .web-firing .web-impact-net {
+            animation: webImpactBurst 2.6s ease-out forwards;
+        }
+
+        /* Анимации за двата реалистични черни паяка върху Спайдърмен */
+        @keyframes spiderCrawlShoulder {
+            0%, 100% { transform: translate(0px, 0px) rotate(-8deg); }
+            35% { transform: translate(3px, -4px) rotate(5deg); }
+            70% { transform: translate(-2px, 3px) rotate(-12deg); }
+        }
+
+        @keyframes spiderCrawlArm {
+            0%, 100% { transform: translate(0px, 0px) rotate(12deg); }
+            40% { transform: translate(-4px, 3px) rotate(-4deg); }
+            75% { transform: translate(2px, -3px) rotate(16deg); }
+        }
+
+        @keyframes spiderLegsScuttle {
+            0% { transform: scaleX(1) skewY(-2deg); }
+            100% { transform: scaleX(0.94) skewY(3deg); }
+        }
+
+        .real-spider-1 {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: spiderCrawlShoulder 2.8s ease-in-out infinite;
+        }
+
+        .real-spider-2 {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: spiderCrawlArm 3.1s ease-in-out infinite;
+        }
+
+        .spider-articulated-legs {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: spiderLegsScuttle 0.28s ease-in-out infinite alternate;
+        }
+
+        /* Падащи балони отгоре надолу */
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0vh) translateX(0px) rotate(-6deg);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.98;
+            }
+            35% {
+                transform: translateY(40vh) translateX(14px) rotate(6deg);
+            }
+            70% {
+                transform: translateY(82vh) translateX(-14px) rotate(-5deg);
+            }
+            92% {
+                opacity: 0.98;
+            }
+            100% {
+                transform: translateY(122vh) translateX(8px) rotate(4deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-balloon {
+            position: fixed;
+            top: -100px;
+            z-index: 45;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 10px 14px rgba(0,0,0,0.35));
+        }
+
+        .floating-balloon svg {
+            pointer-events: none;
+        }
+
+        .floating-balloon:hover {
+            transform: scale(1.12);
+        }
+
+        /* Полицейска кола */
+        @keyframes drivePolice {
+            0% { transform: translateX(-240px); }
+            100% { transform: translateX(calc(100% + 240px)); }
+        }
+
+        .police-car-mover {
+            animation: drivePolice 8.5s linear infinite;
+            will-change: transform;
+        }
+
+        .police-car-mover:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes spinWheel {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .wheel-spin {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: spinWheel 0.45s linear infinite;
+        }
+
+        @keyframes sirenRed {
+            0%, 49% { fill: #ef4444; filter: drop-shadow(0 0 10px #ef4444); }
+            50%, 100% { fill: #450a0a; filter: none; }
+        }
+
+        @keyframes sirenBlue {
+            0%, 49% { fill: #172554; filter: none; }
+            50%, 100% { fill: #3b82f6; filter: drop-shadow(0 0 10px #3b82f6); }
+        }
+
+        .siren-light-red { animation: sirenRed 0.35s infinite; }
+        .siren-light-blue { animation: sirenBlue 0.35s infinite; }
+
+        /* Пламък на свещичката */
+        @keyframes flickerFlame {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            33% { transform: scale(1.08, 0.94) rotate(2deg); }
+            66% { transform: scale(0.95, 1.06) rotate(-1deg); }
+        }
+
+        .candle-flame {
+            transform-origin: bottom center;
+            transform-box: fill-box;
+            animation: flickerFlame 0.65s ease-in-out infinite;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+            100% { opacity: 0; transform: translateY(-38px) scale(1.9); }
+        }
+
+        .smoke-puff {
+            animation: smokeRise 1.5s ease-out forwards;
+        }
+
+        .road-dashes {
+            background-image: linear-gradient(to right, #f8fafc 55%, transparent 55%);
+            background-size: 52px 4px;
+        }
+
+        /* Пулсиращ музикален ефект при пусната песен Happy Birthday */
+        @keyframes musicBeatPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75); }
+            50% { transform: scale(1.06); box-shadow: 0 0 20px 5px rgba(56, 189, 248, 0.85); }
+        }
+
+        .song-playing {
+            animation: musicBeatPulse 0.6s ease-in-out infinite;
+            border-color: #facc15 !important;
+        }
+
+        @keyframes eqBarBounce {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .eq-bar {
+            display: inline-block;
+            width: 3px;
+            height: 14px;
+            background-color: #facc15;
+            border-radius: 2px;
+            transform-origin: bottom;
+            animation: eqBarBounce 0.55s ease-in-out infinite;
+        }
+
+        @keyframes floatNoteUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8) rotate(-10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-48px) scale(1.25) rotate(14deg);
+            }
+        }
+
+        .music-note-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 1.25rem;
+            animation: floatNoteUp 1.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="comic-halftone-bg py-3 px-2.5 sm:py-5 sm:px-4 flex flex-col items-center justify-center">
+
+    <!-- Платно за конфети и фойерверки -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Контейнер за плаващите балони -->
+    <div id="balloons-layer" aria-hidden="true"></div>
+
+    <!-- Известие при копиране / споделяне -->
+    <div id="share-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-emerald-600 text-white font-hero text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-2xl border-2 border-white">
+        <span>✅</span>
+        <span id="share-toast-text">Поканата е копирана и готова за изпращане!</span>
+    </div>
+
+    <!-- Караоке лента с текущия стих от песента -->
+    <div id="karaoke-pill" class="hidden w-full max-w-md mb-2 z-40 justify-center">
+        <div class="inline-flex items-center gap-2 bg-slate-900/95 text-amber-300 border-2 border-amber-400 px-3.5 py-1 rounded-full shadow-xl">
+            <span class="flex items-end gap-0.5 h-3" aria-hidden="true">
+                <span class="eq-bar" style="animation-delay: 0s"></span>
+                <span class="eq-bar" style="animation-delay: 0.15s"></span>
+                <span class="eq-bar" style="animation-delay: 0.3s"></span>
+            </span>
+            <span id="karaoke-text" class="font-hero tracking-wide text-xs text-white"></span>
+            <span class="text-xs">🎶</span>
+        </div>
+    </div>
+
+    <!-- Компактен интерактивен контролен панел -->
+    <div class="w-full max-w-md mb-2.5 flex flex-wrap items-center justify-center gap-1.5 z-40">
+        <button onclick="triggerSpideyWebShot(true)" class="flex items-center gap-1 bg-gradient-to-r from-red-600 via-red-700 to-blue-800 text-white font-hero tracking-wide text-[11px] sm:text-xs px-2.5 py-2 rounded-xl shadow-md hover:scale-105 active:scale-95 transition border border-red-400">
+            <span>🕸️</span>
+            <span>ПАЯЖИНА</span>
+        </button>
+        <button id="btn-song-en" onclick="toggleBirthdaySong('en')" class="flex items-center gap-1 bg-gradient-to-r from-blue-700 via-indigo-600 to-red-600 text-white font-hero tracking-wide text-[11px] sm:text-xs px-2.5 py-2 rounded-xl shadow-md hover:scale-105 active:scale-95 transition border border-sky-300">
+            <span id="icon-song-en">🎵</span>
+            <span id="text-song-en">Happy Birthday</span>
+        </button>
+        <button onclick="spawnExtraBalloons()" class="flex items-center gap-1 bg-gradient-to-r from-amber-500 to-red-600 text-white font-hero tracking-wide text-[11px] sm:text-xs px-2.5 py-2 rounded-xl shadow-md hover:scale-105 active:scale-95 transition border border-amber-300">
+            <span>🎈</span>
+            <span>БАЛОНИ</span>
+        </button>
+    </div>
+
+    <!-- ОСНОВНА КОМПАКТНА СУПЕРГЕРОЙСКА КАРТИЧКА -->
+    <main class="hero-card w-full max-w-md z-20">
+       
+        <!-- 1. ГОРЕН ПАНЕЛ С НОЩЕН ГРАД, СПАЙДЪРМЕН И ДВА ЧЕРНИ ПАЯКА -->
+        <header class="hero-header-bg hero-header-clip pt-3 pb-6 px-3 text-center">
+            <!-- Мрежест комикс фон -->
+            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 440 280" preserveAspectRatio="xMidYMid slice">
+                <circle cx="220" cy="110" r="50" fill="none" stroke="#38bdf8" stroke-width="1"/>
+                <circle cx="220" cy="110" r="100" fill="none" stroke="#38bdf8" stroke-width="1"/>
+                <circle cx="220" cy="110" r="155" fill="none" stroke="#38bdf8" stroke-width="1"/>
+                <circle cx="220" cy="110" r="215" fill="none" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="0" y2="0" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="440" y2="0" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="0" y2="240" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="440" y2="240" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="220" y2="0" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="220" y1="110" x2="220" y2="280" stroke="#38bdf8" stroke-width="1"/>
+            </svg>
+
+            <!-- Силует на небостъргачи в нощния град -->
+            <svg class="absolute bottom-0 left-0 w-full h-28 opacity-45 pointer-events-none" viewBox="0 0 440 110" preserveAspectRatio="none">
+                <path d="M0,110 L0,55 L28,55 L28,35 L55,35 L55,70 L82,70 L82,25 L118,25 L118,62 L148,62 L148,40 L185,40 L185,75 L255,75 L255,32 L292,32 L292,58 L325,58 L325,22 L362,22 L362,65 L395,65 L395,42 L440,42 L440,110 Z" fill="#020617"/>
+                <rect x="36" y="45" width="4" height="6" fill="#fde047" opacity="0.7"/>
+                <rect x="44" y="45" width="4" height="6" fill="#38bdf8" opacity="0.6"/>
+                <rect x="92" y="36" width="5" height="7" fill="#fde047" opacity="0.8"/>
+                <rect x="102" y="48" width="5" height="7" fill="#fde047" opacity="0.6"/>
+                <rect x="266" y="44" width="5" height="7" fill="#38bdf8" opacity="0.7"/>
+                <rect x="336" y="34" width="5" height="7" fill="#fde047" opacity="0.8"/>
+                <rect x="346" y="46" width="5" height="7" fill="#fde047" opacity="0.6"/>
+            </svg>
+
+            <!-- Горен бадж на парти центъра -->
+            <div class="relative z-20 inline-flex items-center gap-1.5 bg-slate-900/90 border border-red-500 px-3 py-1 rounded-full shadow mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span class="font-hero tracking-widest text-[10px] sm:text-xs text-white uppercase">
+                    ONCE UPON A PARTY CITY
+                </span>
+            </div>
+
+            <!-- ДЕТАЙЛЕН, МНОГОСЛОЕН РЕАЛИСТИЧЕН СПАЙДЪРМЕН В ЕКШЪН ПОЗА -->
+            <div class="relative w-full max-w-xs sm:max-w-sm mx-auto z-10 select-none">
+                <svg id="spidey-stage" viewBox="0 0 440 215" class="w-full h-auto overflow-visible">
+                    <defs>
+                        <linearGradient id="suitRedMain" x1="15%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="45%" stop-color="#dc2626"/>
+                            <stop offset="80%" stop-color="#991b1b"/>
+                            <stop offset="100%" stop-color="#450a0a"/>
+                        </linearGradient>
+
+                        <radialGradient id="suitRedHighlight" cx="38%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#f87171"/>
+                            <stop offset="50%" stop-color="#dc2626"/>
+                            <stop offset="100%" stop-color="#7f1d1d"/>
+                        </radialGradient>
+
+                        <linearGradient id="suitBlueMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2563eb"/>
+                            <stop offset="50%" stop-color="#1d4ed8"/>
+                            <stop offset="85%" stop-color="#1e3a8a"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+
+                        <linearGradient id="eyeLensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="70%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+
+                        <filter id="stickyWebGoo" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#020617" flood-opacity="0.55"/>
+                            <feGaussianBlur stdDeviation="0.6" result="softWeb"/>
+                            <feMerge>
+                                <feMergeNode in="softWeb"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <filter id="heroDropShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#000000" flood-opacity="0.65"/>
+                        </filter>
+                    </defs>
+
+                    <!-- ИЗСТРЕЛВАЩИ СЕ ОТ РЪЦЕТЕ БЕЛИ ЛЕПКАВИ ПАЯЖИНИ -->
+                    <g id="web-shots-container" filter="url(#stickyWebGoo)">
+                        <!-- ЛЯВА РЪКА -->
+                        <g class="sticky-web-group">
+                            <path class="web-beam" d="M 142,146 C 102,116 58,76 14,24" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 142,146 C 115,105 74,88 46,56 C 28,38 20,30 14,24" fill="none" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 142,146 C 95,128 66,74 36,46 C 24,35 18,28 14,24" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 114,121 Q 108,132 100,126 M 84,94 Q 76,106 68,98 M 54,65 Q 46,76 38,68" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle class="web-impact-net" cx="126" cy="133" r="3.4" fill="#ffffff"/>
+                            <circle class="web-impact-net" cx="98" cy="109" r="3.8" fill="#ffffff"/>
+                            <circle class="web-impact-net" cx="68" cy="80" r="3.2" fill="#f8fafc"/>
+                            <circle class="web-impact-net" cx="40" cy="52" r="4.2" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Лепкаво петно в левия край -->
+                        <g class="web-impact-net" transform="translate(18, 28)">
+                            <path d="M -14,-18 Q 0,-10 16,-16 Q 12,0 20,14 Q 0,10 -16,18 Q -10,0 -14,-18 Z" fill="#ffffff" opacity="0.88"/>
+                            <polygon points="0,-26 20,-15 26,7 13,24 -13,24 -26,7 -20,-15" fill="none" stroke="#ffffff" stroke-width="2"/>
+                            <polygon points="0,-15 12,-9 15,4 8,14 -8,14 -15,4 -12,-9" fill="none" stroke="#f1f5f9" stroke-width="1.6"/>
+                            <line x1="0" y1="-30" x2="0" y2="28" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="-28" y1="-17" x2="28" y2="17" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="-28" y1="17" x2="28" y2="-17" stroke="#ffffff" stroke-width="2"/>
+                        </g>
+
+                        <!-- ДЯСНА РЪКА -->
+                        <g class="sticky-web-group">
+                            <path class="web-beam" d="M 304,130 C 344,100 386,66 426,22" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 304,130 C 330,92 368,78 396,50 C 412,34 420,28 426,22" fill="none" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 304,130 C 348,112 376,64 404,40 C 416,30 422,25 426,22" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
+                            <path class="web-beam" d="M 332,107 Q 338,118 346,112 M 362,82 Q 370,94 378,86 M 392,55 Q 400,66 408,58" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle class="web-impact-net" cx="320" cy="118" r="3.4" fill="#ffffff"/>
+                            <circle class="web-impact-net" cx="348" cy="95" r="3.8" fill="#ffffff"/>
+                            <circle class="web-impact-net" cx="378" cy="68" r="3.2" fill="#f8fafc"/>
+                            <circle class="web-impact-net" cx="404" cy="44" r="4.2" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Лепкаво петно в десния край -->
+                        <g class="web-impact-net" transform="translate(422, 26)">
+                            <path d="M -16,-16 Q 0,-10 14,-18 Q 10,0 16,18 Q 0,10 -20,14 Q -12,0 -16,-16 Z" fill="#ffffff" opacity="0.88"/>
+                            <polygon points="0,-26 20,-15 26,7 13,24 -13,24 -26,7 -20,-15" fill="none" stroke="#ffffff" stroke-width="2"/>
+                            <polygon points="0,-15 12,-9 15,4 8,14 -8,14 -15,4 -12,-9" fill="none" stroke="#f1f5f9" stroke-width="1.6"/>
+                            <line x1="0" y1="-30" x2="0" y2="28" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="-28" y1="-17" x2="28" y2="17" stroke="#ffffff" stroke-width="2"/>
+                            <line x1="-28" y1="17" x2="28" y2="-17" stroke="#ffffff" stroke-width="2"/>
+                        </g>
+                    </g>
+
+                    <!-- ОСНОВНА ФИГУРА НА СПАЙДЪРМЕН В ДИНАМИЧНА ЕКШЪН ПОЗА -->
+                    <g class="spidey-action-rig" filter="url(#heroDropShadow)">
+                        <title>Спайдърмен на 7-мия рожден ден на Ивайло!</title>
+
+                        <line x1="224" y1="-25" x2="224" y2="68" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+                        <line x1="226" y1="-25" x2="226" y2="68" stroke="#bae6fd" stroke-width="1.2" opacity="0.8"/>
+
+                        <!-- ЗАДЕН (ДЕСЕН) СВИТ КРАК -->
+                        <g>
+                            <path d="M 244,122 C 272,106 294,82 286,62 C 278,46 254,60 238,88 Z" fill="url(#suitBlueMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 286,62 C 296,74 298,104 286,126 L 270,122 C 276,102 276,82 272,70 Z" fill="url(#suitRedMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 275,78 Q 286,82 293,78 M 274,94 Q 286,98 294,94 M 272,110 Q 282,114 290,110" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+                            <line x1="283" y1="66" x2="279" y2="124" stroke="#1e0505" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- ПРЕДЕН (ЛЯВ) СВИТ КРАК -->
+                        <g>
+                            <path d="M 196,126 C 166,112 146,84 156,64 C 166,46 192,66 206,96 Z" fill="url(#suitBlueMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 164,74 C 172,66 186,76 194,92" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+                            <path d="M 156,64 C 144,82 144,116 158,142 L 175,136 C 166,114 166,88 170,74 Z" fill="url(#suitRedMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 148,84 Q 158,88 168,84 M 147,102 Q 158,106 168,102 M 151,120 Q 162,124 171,120" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+                            <line x1="158" y1="68" x2="165" y2="138" stroke="#1e0505" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- МУСКУЛЕСТ ТОРС НА СПАЙДЪРМЕН -->
+                        <g>
+                            <path d="M 188,78 L 254,78 L 248,142 L 194,142 Z" fill="url(#suitBlueMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 182,74 Q 221,64 260,74 L 252,116 Q 236,124 232,144 L 210,144 Q 206,124 190,116 Z" fill="url(#suitRedMain)" stroke="#090d16" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M 194,96 Q 208,104 220,96" fill="none" stroke="#450a0a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 222,96 Q 234,104 248,96" fill="none" stroke="#450a0a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 194,82 Q 206,77 216,82" fill="none" stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+
+                            <line x1="221" y1="70" x2="221" y2="144" stroke="#1e0505" stroke-width="1.2"/>
+                            <line x1="200" y1="73" x2="212" y2="143" stroke="#1e0505" stroke-width="1.2"/>
+                            <line x1="242" y1="73" x2="230" y2="143" stroke="#1e0505" stroke-width="1.2"/>
+                            <path d="M 186,86 Q 221,95 256,86" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+                            <path d="M 190,104 Q 221,113 252,104" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+                            <path d="M 204,122 Q 221,129 238,122" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+
+                            <!-- Емблема на паяк на гърдите -->
+                            <g transform="translate(221, 98)">
+                                <ellipse cx="0" cy="3" rx="4.5" ry="6.5" fill="#090d16"/>
+                                <circle cx="0" cy="-4.5" r="2.8" fill="#090d16"/>
+                                <path d="M -3,-3 L -11,-12 L -13,-18 M -4,-1 L -13,-5 L -16,-10 M -4,2 L -13,8 L -15,16 M -3,5 L -10,14 L -11,22" fill="none" stroke="#090d16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M 3,-3 L 11,-12 L 13,-18 M 4,-1 L 13,-5 L 16,-10 M 4,2 L 13,8 L 15,16 M 3,5 L 10,14 L 11,22" fill="none" stroke="#090d16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                        </g>
+
+                        <!-- ДЯСНА РЪКА -->
+                        <g>
+                            <path d="M 254,76 C 276,82 292,102 304,126 L 290,134 C 276,116 262,102 248,94 Z" fill="url(#suitRedMain)" stroke="#090d16" stroke-width="2"/>
+                            <line x1="256" y1="84" x2="297" y2="129" stroke="#1e0505" stroke-width="1.1"/>
+                            <path d="M 264,96 Q 272,92 278,86 M 278,112 Q 286,108 292,102" fill="none" stroke="#1e0505" stroke-width="1.1"/>
+                            <g transform="translate(302, 130) rotate(-25)">
+                                <ellipse cx="0" cy="0" rx="7" ry="6" fill="#dc2626" stroke="#090d16" stroke-width="1.6"/>
+                                <line x1="4" y1="-4" x2="14" y2="-10" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="4" y1="4" x2="14" y2="10" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="5" cy="0" r="3" fill="#991b1b" stroke="#090d16" stroke-width="1.2"/>
+                            </g>
+                        </g>
+
+                        <!-- ЛЯВА РЪКА -->
+                        <g>
+                            <path d="M 188,76 C 166,84 150,110 142,142 L 158,148 C 170,124 182,106 196,96 Z" fill="url(#suitRedMain)" stroke="#090d16" stroke-width="2"/>
+                            <path d="M 182,82 C 168,90 158,108 150,132" fill="none" stroke="#fca5a5" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+                            <line x1="186" y1="84" x2="150" y2="144" stroke="#1e0505" stroke-width="1.2"/>
+                            <path d="M 164,98 Q 172,104 180,106 M 154,118 Q 162,124 170,126" fill="none" stroke="#1e0505" stroke-width="1.2"/>
+                            <g transform="translate(144, 146) rotate(25)">
+                                <ellipse cx="0" cy="0" rx="7.5" ry="6.5" fill="#dc2626" stroke="#090d16" stroke-width="1.6"/>
+                                <line x1="-4" y1="-4" x2="-15" y2="-10" stroke="#dc2626" stroke-width="3.8" stroke-linecap="round"/>
+                                <line x1="-4" y1="4" x2="-15" y2="10" stroke="#dc2626" stroke-width="3.8" stroke-linecap="round"/>
+                                <circle cx="-5" cy="0" r="3.2" fill="#991b1b" stroke="#090d16" stroke-width="1.2"/>
+                            </g>
+                        </g>
+
+                        <!-- ГЛАВА И МАСКА НА СПАЙДЪРМЕН -->
+                        <g transform="translate(221, 118)">
+                            <path d="M -21,-14 C -22,-32 22,-32 21,-14 C 21,4 13,22 0,26 C -13,22 -21,4 -21,-14 Z" fill="url(#suitRedHighlight)" stroke="#090d16" stroke-width="2.2"/>
+                            <path d="M -12,-22 Q 0,-27 12,-22" fill="none" stroke="#fca5a5" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                            <g stroke="#1e0505" stroke-width="1.15" fill="none">
+                                <line x1="0" y1="-4" x2="0" y2="-28"/>
+                                <line x1="0" y1="-4" x2="0" y2="26"/>
+                                <line x1="0" y1="-4" x2="-19" y2="-20"/>
+                                <line x1="0" y1="-4" x2="19" y2="-20"/>
+                                <line x1="0" y1="-4" x2="-21" y2="2"/>
+                                <line x1="0" y1="-4" x2="21" y2="2"/>
+                                <line x1="0" y1="-4" x2="-14" y2="18"/>
+                                <line x1="0" y1="-4" x2="14" y2="18"/>
+                                <ellipse cx="0" cy="-4" rx="9" ry="11"/>
+                                <ellipse cx="0" cy="-4" rx="16" ry="19"/>
+                            </g>
+                            <path d="M -17,-6 C -15,-16 -5,-12 -2,-2 C -5,6 -15,5 -17,-6 Z" fill="#090d16"/>
+                            <path d="M -14.5,-5.5 C -13,-12.5 -6,-9.5 -3.8,-2.5 C -6,3 -13,2 -14.5,-5.5 Z" fill="url(#eyeLensGrad)"/>
+                            <path d="M 17,-6 C 15,-16 5,-12 2,-2 C 5,6 15,5 17,-6 Z" fill="#090d16"/>
+                            <path d="M 14.5,-5.5 C 13,-12.5 6,-9.5 3.8,-2.5 C 6,3 13,2 14.5,-5.5 Z" fill="url(#eyeLensGrad)"/>
+                        </g>
+
+                        <!-- ЧЕРЕН ПАЯК №1 -->
+                        <g class="real-spider-1" transform="translate(254, 78)">
+                            <ellipse cx="1" cy="3" rx="9" ry="7" fill="#000000" opacity="0.45"/>
+                            <g class="spider-articulated-legs" stroke="#090d16" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M -3,-2 L -11,-9 L -16,-5"/>
+                                <path d="M -4,0 L -13,-3 L -18,3"/>
+                                <path d="M -4,2 L -13,5 L -17,12"/>
+                                <path d="M -3,4 L -10,11 L -12,18"/>
+                                <path d="M 3,-2 L 11,-9 L 16,-5"/>
+                                <path d="M 4,0 L 13,-3 L 18,3"/>
+                                <path d="M 4,2 L 13,5 L 17,12"/>
+                                <path d="M 3,4 L 10,11 L 12,18"/>
+                            </g>
+                            <ellipse cx="0" cy="2" rx="5.2" ry="6.8" fill="#090d16"/>
+                            <polygon points="-2,1 2,1 0,3.5 2,6 -2,6 0,3.5" fill="#ef4444"/>
+                            <circle cx="0" cy="-5.5" r="3.4" fill="#1e293b"/>
+                            <ellipse cx="-1.5" cy="0" rx="1.2" ry="2.5" fill="#64748b" opacity="0.7"/>
+                        </g>
+
+                        <!-- ЧЕРЕН ПАЯК №2 -->
+                        <g class="real-spider-2" transform="translate(164, 114)">
+                            <ellipse cx="1" cy="3" rx="8.5" ry="6.5" fill="#000000" opacity="0.45"/>
+                            <g class="spider-articulated-legs" stroke="#090d16" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M -3,-2 L -10,-8 L -15,-4"/>
+                                <path d="M -4,0 L -12,-2 L -16,4"/>
+                                <path d="M -4,2 L -12,5 L -15,11"/>
+                                <path d="M -3,4 L -9,10 L -11,16"/>
+                                <path d="M 3,-2 L 10,-8 L 15,-4"/>
+                                <path d="M 4,0 L 12,-2 L 16,4"/>
+                                <path d="M 4,2 L 12,5 L 15,11"/>
+                                <path d="M 3,4 L 9,10 L 11,16"/>
+                            </g>
+                            <ellipse cx="0" cy="2" rx="4.8" ry="6.2" fill="#090d16"/>
+                            <polygon points="-1.8,1 1.8,1 0,3.2 1.8,5.5 -1.8,5.5 0,3.2" fill="#ef4444"/>
+                            <circle cx="0" cy="-5" r="3.1" fill="#1e293b"/>
+                            <ellipse cx="-1.3" cy="0" rx="1.1" ry="2.2" fill="#64748b" opacity="0.7"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </header>
+
+        <!-- 2. ЗАГЛАВИЕ, РОЖДЕНИК И ПОКАНВАЩ ТЕКСТ -->
+        <section class="px-4 sm:px-6 pt-1 pb-2.5 text-center relative">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-1">
+                <span class="font-hero tracking-widest text-[11px] sm:text-xs text-red-600 uppercase">
+                    ПОКАНА ОТ
+                </span>
+                <h1 class="font-hero text-3xl sm:text-4xl text-blue-700 hero-name-shadow tracking-wide uppercase leading-none">
+                    ИВАЙЛО
+                </h1>
+                <span class="inline-flex items-center gap-1 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white px-3 py-0.5 rounded-xl shadow border-2 border-slate-900 transform -rotate-2 font-hero text-base sm:text-lg">
+                    7 ГОДИНИ!
+                </span>
+            </div>
+
+            <div class="bg-blue-700 text-white rounded-2xl px-3.5 py-2.5 border-2 border-slate-900 shadow relative overflow-hidden">
+                <p class="font-hero text-sm sm:text-base text-amber-300 leading-snug mb-1">
+                    Заповядай да празнуваш с мен,<br>
+                    <span class="text-white underline decoration-amber-300 decoration-2 underline-offset-2">7-мия рожден ден!</span>
+                </p>
+                <p class="font-bold text-xs sm:text-sm text-blue-50 leading-snug">
+                    Очакват ни игри и забавни маскаради, танци, състезания и изненади! 🎭⚡🏆
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. ТОЧНА ИНФОРМАЦИЯ ЗА СЪБИТИЕТО (КОГА И КЪДЕ) -->
+        <section class="px-4 sm:px-6 py-1.5">
+            <div class="grid grid-cols-2 gap-2">
+                <!-- Дата -->
+                <div class="bg-white border-2 border-slate-900 rounded-xl p-2.5 flex items-center gap-2.5 shadow-[3px_3px_0px_#0f172a]">
+                    <div class="w-9 h-9 rounded-lg bg-red-600 text-white flex items-center justify-center text-lg shrink-0">
+                        📅
+                    </div>
+                    <div class="text-left min-w-0">
+                        <span class="block text-[10px] font-hero uppercase text-red-600 tracking-wider">КОГА?</span>
+                        <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight block">
+                            Неделя, 20.12.2026 г.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Час -->
+                <div class="bg-white border-2 border-slate-900 rounded-xl p-2.5 flex items-center gap-2.5 shadow-[3px_3px_0px_#0f172a]">
+                    <div class="w-9 h-9 rounded-lg bg-blue-700 text-white flex items-center justify-center text-lg shrink-0">
+                        ⏰
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[10px] font-hero uppercase text-blue-700 tracking-wider">НАЧАЛО</span>
+                        <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight block">
+                            14:00 часа
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Място -->
+                <div class="col-span-2 bg-white border-2 border-slate-900 rounded-xl p-2.5 flex items-center gap-2.5 shadow-[3px_3px_0px_#0f172a]">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center text-lg shrink-0">
+                        📍
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-[10px] font-hero uppercase text-amber-600 tracking-wider">КЪДЕ?</span>
+                        <span class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight block">
+                            Once Upon a Party City • ул. „Скайлер“ 1
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. КОМПАКТНА ПРАЗНИЧНА ТОРТА СЪС СВЕЩИЧКА „7“ + ПОЛЕЗНО ЗА ГОСТИТЕ -->
+        <section class="px-4 sm:px-6 py-1.5">
+            <div class="bg-gradient-to-r from-blue-50 via-slate-100 to-red-50 rounded-2xl p-3 border-2 border-slate-300 flex flex-col sm:flex-row items-center gap-3">
+                <!-- Интерактивна торта -->
+                <div class="text-center shrink-0">
+                    <div id="cake-container" onclick="blowOutCandle()" class="cursor-pointer inline-block select-none group" title="Кликни, за да духнеш свещичката!">
+                        <svg viewBox="0 0 260 220" class="w-32 sm:w-36 h-auto mx-auto drop-shadow transition-transform duration-200 group-hover:scale-105">
+                            <ellipse cx="130" cy="204" rx="112" ry="12" fill="#94a3b8"/>
+                            <ellipse cx="130" cy="200" rx="108" ry="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+
+                            <rect x="42" y="142" width="176" height="56" rx="12" fill="#1d4ed8"/>
+                            <circle cx="65" cy="176" r="5" fill="#facc15"/>
+                            <circle cx="98" cy="182" r="5" fill="#ef4444"/>
+                            <circle cx="130" cy="176" r="5" fill="#facc15"/>
+                            <circle cx="162" cy="182" r="5" fill="#ef4444"/>
+                            <circle cx="195" cy="176" r="5" fill="#facc15"/>
+                            <path d="M42,152 Q42,140 56,140 L204,140 Q218,140 218,152 L218,158 Q208,168 198,158 Q188,148 178,158 Q168,168 158,158 Q148,148 138,158 Q128,168 118,158 Q108,148 98,158 Q88,168 78,158 Q68,148 58,158 Q48,168 42,158 Z" fill="#ffffff"/>
+
+                            <rect x="72" y="92" width="116" height="48" rx="10" fill="#dc2626"/>
+                            <rect x="72" y="124" width="116" height="8" fill="#facc15"/>
+                            <path d="M72,102 Q72,90 84,90 L176,90 Q188,90 188,102 L188,108 Q179,116 170,108 Q161,100 152,108 Q143,116 134,108 Q125,100 116,108 Q107,116 98,108 Q89,100 80,108 Q74,114 72,108 Z" fill="#fef08a"/>
+
+                            <!-- СВЕЩИЧКА ЦИФРА „7“ -->
+                            <g transform="translate(115, 36)">
+                                <path d="M4,8 L28,8 L28,15 L15,48 L6,48 L19,16 L4,16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                                <line x1="8" y1="12" x2="24" y2="12" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="14" y1="26" x2="21" y2="26" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="10" y1="38" x2="17" y2="38" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="16" y1="7" x2="16" y2="1" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- ПЛАМЪК -->
+                            <g id="flame-group" class="candle-flame">
+                                <circle cx="131" cy="24" r="14" fill="#fef08a" opacity="0.6"/>
+                                <path d="M131,8 C139,18 140,29 131,34 C122,29 123,18 131,8 Z" fill="#f97316"/>
+                                <path d="M131,14 C135,20 136,28 131,31 C126,28 127,20 131,14 Z" fill="#fef08a"/>
+                            </g>
+
+                            <!-- ПУШЕК -->
+                            <g id="smoke-group" class="hidden">
+                                <circle cx="131" cy="26" r="4" fill="#64748b" class="smoke-puff"/>
+                                <circle cx="126" cy="18" r="5" fill="#94a3b8" class="smoke-puff" style="animation-delay: 0.2s"/>
+                                <circle cx="136" cy="12" r="6" fill="#cbd5e1" class="smoke-puff" style="animation-delay: 0.4s"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <button id="blow-btn" onclick="blowOutCandle()" class="mt-1 text-[11px] font-hero tracking-wide bg-gradient-to-r from-red-600 to-amber-500 text-white px-3 py-1 rounded-lg shadow transition">
+                        🌬️ ДУХНИ „7“
+                    </button>
+                    <button id="relight-wrapper" onclick="relightCandle()" class="hidden mt-1 text-[11px] font-hero tracking-wide bg-slate-800 text-amber-300 px-3 py-1 rounded-lg shadow transition">
+                        🔥 ЗАПАЛИ
+                    </button>
+                </div>
+
+                <!-- Полезно за гостите -->
+                <div class="flex-1 text-left space-y-1.5">
+                    <p id="cake-hint" class="font-extrabold text-[11px] text-blue-900">
+                        🎂 Натисни свещичката „7“ за фойерверки!
+                    </p>
+                    <div class="bg-white/90 p-2 rounded-xl border border-blue-200 text-[11px] sm:text-xs font-bold text-slate-800 space-y-1">
+                        <p class="leading-snug">🧦 <strong>Пантофки:</strong> не е нужно да носите — осигурени са на място.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ФИНАЛЕН ПРИЗИВ И БУТОНИ ЗА ПОТВЪРЖДЕНИЕ И ИЗПРАЩАНЕ -->
+        <section class="px-4 sm:px-6 pt-2 pb-4 text-center">
+            <p class="font-extrabold text-xs sm:text-sm text-slate-900 italic leading-snug mb-2.5">
+                „Моля, до <span class="text-red-600 not-italic font-black underline decoration-2">15. декември (вторник)</span> да потвърдиш, че тортата с мен ще споделиш!“ 🍰
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="rsvp-btn" onclick="openRsvpModal()" class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-blue-700 via-blue-600 to-red-600 hover:from-blue-800 hover:to-red-700 text-white font-hero tracking-wide text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg hover:scale-[1.02] active:scale-95 transition border-2 border-slate-900">
+                    <span>🦸‍♂️</span>
+                    <span>ПОТВЪРЖДАВАМ!</span>
+                </button>
+
+                <button onclick="shareInvitation()" class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-hero tracking-wide text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg hover:scale-[1.02] active:scale-95 transition border-2 border-slate-900">
+                    <span>📤</span>
+                    <span>ИЗПРАТИ НА ГОСТИ</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. НОЩНА УЛИЦА С ДВИЖЕЩА СЕ ПОЛИЦЕЙСКА КОЛА -->
+        <footer class="relative w-full h-20 bg-gradient-to-b from-slate-800 to-slate-900 pt-1.5 overflow-hidden border-t-4 border-slate-950">
+            <div class="flex justify-around text-xs opacity-75 select-none pointer-events-none">
+                <span>🏙️</span><span>💡</span><span>🏢</span><span>💡</span><span>🏙️</span>
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full h-12 bg-slate-950 border-t-2 border-slate-600 flex items-center">
+                <div class="w-full h-1 road-dashes opacity-90"></div>
+            </div>
+
+            <!-- ДВИЖЕЩА СЕ ПОЛИЦЕЙСКА КОЛА -->
+            <div id="police-car-el" onclick="handlePoliceCarMusicClick()" title="Натисни за Happy Birthday песен!" class="police-car-mover absolute bottom-1.5 left-0 w-40 sm:w-44 cursor-pointer z-10">
+                <svg viewBox="0 0 220 100" class="w-full h-auto drop-shadow-[0_6px_8px_rgba(0,0,0,0.8)]">
+                    <polygon points="95,18 55,0 105,8" fill="#ef4444" opacity="0.45" class="siren-light-red"/>
+                    <polygon points="115,18 110,8 155,0" fill="#3b82f6" opacity="0.45" class="siren-light-blue"/>
+
+                    <rect x="92" y="14" width="14" height="9" rx="2" class="siren-light-red"/>
+                    <rect x="106" y="14" width="14" height="9" rx="2" class="siren-light-blue"/>
+                    <rect x="103" y="15" width="6" height="8" fill="#cbd5e1"/>
+
+                    <path d="M56,46 L76,22 L138,22 L162,46 Z" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                    <path d="M66,44 L80,26 L104,26 L104,44 Z" fill="#38bdf8" opacity="0.85"/>
+                    <path d="M110,26 L134,26 L150,44 L110,44 Z" fill="#38bdf8" opacity="0.85"/>
+
+                    <path d="M14,56 Q14,46 28,46 L188,46 Q206,46 208,60 L208,74 Q208,80 198,80 L22,80 Q14,80 14,72 Z" fill="#1e3a8a" stroke="#020617" stroke-width="2"/>
+                    <rect x="64" y="48" width="88" height="30" rx="3" fill="#f8fafc"/>
+                    <rect x="16" y="65" width="190" height="5" fill="#facc15"/>
+
+                    <text x="108" y="61" text-anchor="middle" font-family="Russo One, sans-serif" font-size="11.5" fill="#0f172a" letter-spacing="0.8">ПОЛИЦИЯ</text>
+
+                    <polygon points="44,52 49,55 47,63 44,66 41,63 39,55" fill="#facc15"/>
+
+                    <ellipse cx="205" cy="56" rx="4" ry="6" fill="#fef08a"/>
+                    <polygon points="208,52 220,46 220,66 208,60" fill="#fef08a" opacity="0.55"/>
+
+                    <rect x="14" y="51" width="5" height="9" rx="1" fill="#ef4444"/>
+
+                    <g class="wheel-spin">
+                        <circle cx="56" cy="80" r="16" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+                        <circle cx="56" cy="80" r="9" fill="#94a3b8"/>
+                        <circle cx="56" cy="80" r="4" fill="#1e293b"/>
+                        <line x1="56" y1="71" x2="56" y2="89" stroke="#334155" stroke-width="2"/>
+                        <line x1="47" y1="80" x2="65" y2="80" stroke="#334155" stroke-width="2"/>
+                    </g>
+
+                    <g class="wheel-spin">
+                        <circle cx="164" cy="80" r="16" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+                        <circle cx="164" cy="80" r="9" fill="#94a3b8"/>
+                        <circle cx="164" cy="80" r="4" fill="#1e293b"/>
+                        <line x1="164" y1="71" x2="164" y2="89" stroke="#334155" stroke-width="2"/>
+                        <line x1="155" y1="80" x2="173" y2="80" stroke="#334155" stroke-width="2"/>
+                    </g>
+                </svg>
+            </div>
+        </footer>
+    </main>
+
+    <!-- МОДАЛЕН ПРОЗОРЕЦ ЗА ПОТВЪРЖДЕНИЕ -->
+    <div id="rsvp-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-red-600 relative">
+            <button onclick="closeRsvpModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold flex items-center justify-center">
+                ✕
+            </button>
+           
+            <div id="rsvp-form-step">
+                <div class="text-4xl mb-2">🕸️🎂🚓</div>
+                <h3 class="font-hero text-xl text-slate-900 mb-1 uppercase">
+                    Ивайло те очаква!
+                </h3>
+                <p class="text-xs sm:text-sm font-bold text-slate-600 mb-4">
+                    Напиши своето име, за да потвърдиш присъствието си на 20 декември:
+                </p>
+               
+                <input id="guest-name-input" type="text" placeholder="Твоето име (напр. Алекс / Мария)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-900 focus:border-red-600 focus:outline-none font-bold text-center text-slate-900 mb-3">
+               
+                <button onclick="confirmAttendance()" class="w-full bg-gradient-to-r from-red-600 to-blue-700 hover:from-red-700 hover:to-blue-800 text-white font-hero tracking-wider py-3 rounded-xl shadow-lg transition">
+                    ПОТВЪРЖДАВАМ! 🎉
+                </button>
+            </div>
+
+            <div id="rsvp-success-step" class="hidden py-2">
+                <div class="text-5xl mb-3 animate-bounce">🦸‍♂️</div>
+                <h3 id="rsvp-thank-you-title" class="font-hero text-xl text-blue-700 mb-2 uppercase">
+                    Благодарим ти!
+                </h3>
+                <p class="text-sm font-bold text-slate-700 mb-4 leading-relaxed">
+                    Очакваме те на <strong>20 декември (неделя) от 14:00 ч.</strong> в <strong>Once Upon a Party City</strong>!
+                </p>
+                <button onclick="closeRsvpModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-hero tracking-wide px-6 py-2.5 rounded-xl shadow">
+                    ОБРАТНО КЪМ ПОКАНАТА
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           МУЗИКАЛЕН СЪПРОВОД: HAPPY BIRTHDAY (ENGLISH)
+           ========================================================= */
+        let activeSongLang = null;
+        let songTimeouts = [];
+        let songLoopTimer = null;
+        let noteParticleTimer = null;
+
+        const HB_NOTES = {
+            C3: 130.81, F3: 174.61, G3: 196.00, Bb3: 233.08,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+            G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25,
+            D5: 587.33, E5: 659.25, F5: 698.46
+        };
+
+        const BEAT = 0.535;
+        const happyBirthdayPhrases = [
+            {
+                en: 'Happy birthday to you,',
+                startBeat: 0,
+                notes: [
+                    { f: HB_NOTES.C4, offset: 0.0, dur: 0.72, chord: null },
+                    { f: HB_NOTES.C4, offset: 0.75, dur: 0.25, chord: null },
+                    { f: HB_NOTES.D4, offset: 1.0, dur: 1.0, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.C4, offset: 2.0, dur: 1.0, chord: [HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.F4, offset: 3.0, dur: 1.0, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.E4, offset: 4.0, dur: 2.0, chord: [HB_NOTES.C3, HB_NOTES.G4, HB_NOTES.Bb4] }
+                ]
+            },
+            {
+                en: 'Happy birthday to you,',
+                startBeat: 6,
+                notes: [
+                    { f: HB_NOTES.C4, offset: 0.0, dur: 0.72, chord: null },
+                    { f: HB_NOTES.C4, offset: 0.75, dur: 0.25, chord: null },
+                    { f: HB_NOTES.D4, offset: 1.0, dur: 1.0, chord: [HB_NOTES.C3, HB_NOTES.G4, HB_NOTES.Bb4] },
+                    { f: HB_NOTES.C4, offset: 2.0, dur: 1.0, chord: [HB_NOTES.G4, HB_NOTES.Bb4] },
+                    { f: HB_NOTES.G4, offset: 3.0, dur: 1.0, chord: [HB_NOTES.C3, HB_NOTES.G4, HB_NOTES.Bb4] },
+                    { f: HB_NOTES.F4, offset: 4.0, dur: 2.0, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5] }
+                ]
+            },
+            {
+                en: 'Happy birthday, dear Ivaylo,',
+                startBeat: 12,
+                notes: [
+                    { f: HB_NOTES.C4, offset: 0.0, dur: 0.72, chord: null },
+                    { f: HB_NOTES.C4, offset: 0.75, dur: 0.25, chord: null },
+                    { f: HB_NOTES.C5, offset: 1.0, dur: 1.0, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.A4, offset: 2.0, dur: 1.0, chord: [HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.F4, offset: 3.0, dur: 1.0, chord: [HB_NOTES.Bb3, HB_NOTES.D5, HB_NOTES.F5] },
+                    { f: HB_NOTES.E4, offset: 4.0, dur: 1.0, chord: [HB_NOTES.D5, HB_NOTES.F5] },
+                    { f: HB_NOTES.D4, offset: 5.0, dur: 1.5, chord: [HB_NOTES.Bb3, HB_NOTES.D5] }
+                ]
+            },
+            {
+                en: 'Happy birthday to you!',
+                startBeat: 18.5,
+                notes: [
+                    { f: HB_NOTES.Bb4, offset: 0.0, dur: 0.72, chord: null },
+                    { f: HB_NOTES.Bb4, offset: 0.75, dur: 0.25, chord: null },
+                    { f: HB_NOTES.A4, offset: 1.0, dur: 1.0, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5] },
+                    { f: HB_NOTES.F4, offset: 2.0, dur: 1.0, chord: [HB_NOTES.C3, HB_NOTES.G4, HB_NOTES.Bb4] },
+                    { f: HB_NOTES.G4, offset: 3.0, dur: 1.0, chord: [HB_NOTES.C3, HB_NOTES.G4, HB_NOTES.Bb4] },
+                    { f: HB_NOTES.F4, offset: 4.0, dur: 2.4, chord: [HB_NOTES.F3, HB_NOTES.A4, HB_NOTES.C5, HB_NOTES.F5] }
+                ]
+            }
+        ];
+
+        function speakBirthdayPhrase(text) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                }
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-US';
+                utter.rate = 0.92;
+                utter.pitch = 1.15;
+                utter.volume = 1.0;
+
+                const voices = window.speechSynthesis.getVoices();
+                const preferredVoice =
+                    voices.find(v => v.lang.toLowerCase().startsWith('en') && /google|natural|female|anna|samantha|victoria/i.test(v.name)) ||
+                    voices.find(v => v.lang.toLowerCase().startsWith('en'));
+                if (preferredVoice) {
+                    utter.voice = preferredVoice;
+                }
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function spawnMusicNoteParticle() {
+            const notes = ['🎵', '🎶', '🎂', '✨'];
+            const activeBtn = document.getElementById('btn-song-en');
+            const car = document.getElementById('police-car-el');
+            const target = Math.random() > 0.4 && activeBtn ? activeBtn : car;
+            if (!target) return;
+
+            const rect = target.getBoundingClientRect();
+            const el = document.createElement('div');
+            el.className = 'music-note-particle';
+            el.textContent = notes[Math.floor(Math.random() * notes.length)];
+            el.style.left = (rect.left + Math.random() * rect.width) + 'px';
+            el.style.top = (rect.top - 4) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }
+
+        function stopBirthdaySong() {
+            activeSongLang = null;
+            songTimeouts.forEach(id => clearTimeout(id));
+            songTimeouts = [];
+            if (songLoopTimer) {
+                clearTimeout(songLoopTimer);
+                songLoopTimer = null;
+            }
+            if (noteParticleTimer) {
+                clearInterval(noteParticleTimer);
+                noteParticleTimer = null;
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            const btn = document.getElementById('btn-song-en');
+            const iconEl = document.getElementById('icon-song-en');
+            const textEl = document.getElementById('text-song-en');
+            const karaokePill = document.getElementById('karaoke-pill');
+
+            if (btn) btn.classList.remove('song-playing');
+            if (iconEl) iconEl.textContent = '🎵';
+            if (textEl) textEl.textContent = 'Happy Birthday';
+            if (karaokePill) {
+                karaokePill.classList.add('hidden');
+                karaokePill.classList.remove('flex');
+            }
+        }
+
+        function playWarmPianoNote(freq, startTime, duration, isChord = false) {
+            if (!audioCtx || !freq) return;
+            const oscMain = audioCtx.createOscillator();
+            const oscOver = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            oscMain.type = isChord ? 'sine' : 'triangle';
+            oscOver.type = 'sine';
+
+            oscMain.frequency.setValueAtTime(freq, startTime);
+            oscOver.frequency.setValueAtTime(freq * 2, startTime);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(isChord ? 1400 : 2600, startTime);
+
+            const overGain = audioCtx.createGain();
+            overGain.gain.setValueAtTime(isChord ? 0.08 : 0.22, startTime);
+
+            const peak = isChord ? 0.075 : 0.26;
+            const releaseEnd = startTime + Math.max(duration, 0.14) + 0.08;
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peak, startTime + 0.018);
+            gain.gain.exponentialRampToValueAtTime(peak * 0.55, startTime + Math.max(duration * 0.5, 0.06));
+            gain.gain.exponentialRampToValueAtTime(0.0001, releaseEnd);
+
+            oscMain.connect(filter);
+            oscOver.connect(overGain);
+            overGain.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            oscMain.start(startTime);
+            oscOver.start(startTime);
+            oscMain.stop(releaseEnd + 0.02);
+            oscOver.stop(releaseEnd + 0.02);
+        }
+
+        async function scheduleBirthdaySongRound(lang) {
+            if (activeSongLang !== lang) return;
+            await initAudio();
+            if (activeSongLang !== lang) return;
+
+            const baseTime = audioCtx.currentTime + 0.06;
+            const karaokePill = document.getElementById('karaoke-pill');
+            const karaokeText = document.getElementById('karaoke-text');
+
+            if (karaokePill) {
+                karaokePill.classList.remove('hidden');
+                karaokePill.classList.add('flex');
+            }
+
+            happyBirthdayPhrases.forEach((phrase, idx) => {
+                const phraseStartSec = phrase.startBeat * BEAT;
+                const lyric = phrase.en;
+
+                phrase.notes.forEach((n) => {
+                    const noteStart = baseTime + (phrase.startBeat + n.offset) * BEAT;
+                    const noteDur = n.dur * BEAT;
+                    playWarmPianoNote(n.f, noteStart, noteDur, false);
+                    if (n.chord) {
+                        n.chord.forEach(cf => playWarmPianoNote(cf, noteStart, noteDur * 1.15, true));
+                    }
+                });
+
+                if (idx === 0) {
+                    if (karaokeText) karaokeText.textContent = lyric;
+                    speakBirthdayPhrase(lyric);
+                } else {
+                    const tId = setTimeout(() => {
+                        if (activeSongLang !== lang) return;
+                        if (karaokeText) karaokeText.textContent = lyric;
+                        speakBirthdayPhrase(lyric);
+                    }, Math.max(0, phraseStartSec * 1000));
+                    songTimeouts.push(tId);
+                }
+            });
+
+            const totalRoundMs = 25.6 * BEAT * 1000;
+            songLoopTimer = setTimeout(() => {
+                if (activeSongLang === lang) {
+                    scheduleBirthdaySongRound(lang);
+                }
+            }, totalRoundMs);
+        }
+
+        async function toggleBirthdaySong(lang = 'en') {
+            const wasSame = activeSongLang === lang;
+            stopBirthdaySong();
+            if (wasSame) return;
+
+            try {
+                activeSongLang = lang;
+
+                const btn = document.getElementById('btn-song-en');
+                const iconEl = document.getElementById('icon-song-en');
+                const textEl = document.getElementById('text-song-en');
+
+                if (btn) btn.classList.add('song-playing');
+                if (iconEl) iconEl.textContent = '⏸';
+                if (textEl) textEl.textContent = 'Спри песента';
+
+                spawnMusicNoteParticle();
+                noteParticleTimer = setInterval(spawnMusicNoteParticle, 900);
+                await scheduleBirthdaySongRound(lang);
+            } catch (e) {}
+        }
+
+        function handlePoliceCarMusicClick() {
+            if (activeSongLang) {
+                stopBirthdaySong();
+            } else {
+                toggleBirthdaySong('en');
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        /* =========================================================
+           1. КОНФЕТИ И ФОЙЕРВЕРКИ (CANVAS)
+           ========================================================= */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const confettiColors = ['#ef4444', '#2563eb', '#facc15', '#10b981', '#f97316', '#38bdf8'];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfettiBurst(x, y, count = 45) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 8;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    size: 6 + Math.random() * 6,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.22,
+                    alpha: 1,
+                    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.98;
+                p.rotation += p.rotationSpeed;
+                p.alpha -= 0.012;
+
+                if (p.alpha <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        /* =========================================================
+           2. ЗВУКОВИ ЕФЕКТИ (WEB AUDIO API)
+           ========================================================= */
+        let audioCtx = null;
+
+        async function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+        }
+
+        async function playWebShootSound() {
+            try {
+                await initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(1250, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.18);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.19);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.19);
+            } catch (e) {}
+        }
+
+        let webHideTimer = null;
+
+        function triggerSpideyWebShot(withSound = false) {
+            const container = document.getElementById('web-shots-container');
+            if (!container) return;
+
+            if (webHideTimer) {
+                clearTimeout(webHideTimer);
+                webHideTimer = null;
+            }
+
+            container.classList.remove('web-firing');
+            const animatedEls = container.querySelectorAll('.web-beam, .web-impact-net, .sticky-web-group');
+            animatedEls.forEach((el) => {
+                el.style.animation = 'none';
+            });
+
+            void container.getBoundingClientRect();
+
+            animatedEls.forEach((el) => {
+                el.style.animation = '';
+            });
+            container.classList.add('web-firing');
+
+            webHideTimer = setTimeout(() => {
+                container.classList.remove('web-firing');
+            }, 2650);
+
+            if (withSound) {
+                playWebShootSound();
+                const stage = document.getElementById('spidey-stage');
+                if (stage) {
+                    const rect = stage.getBoundingClientRect();
+                    createConfettiBurst(rect.left + rect.width * 0.1, rect.top + 35, 16);
+                    createConfettiBurst(rect.left + rect.width * 0.9, rect.top + 35, 16);
+                }
+            }
+        }
+
+        async function playPopSound() {
+            try {
+                await initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(920, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.09);
+            } catch (e) {}
+        }
+
+        async function playCelebrationChime() {
+            try {
+                await initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.11);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * 0.11);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.11 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.11);
+                    osc.stop(audioCtx.currentTime + idx * 0.11 + 0.35);
+                });
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           3. ПЛАВАЩИ БАЛОНИ
+           ========================================================= */
+        const balloonsLayer = document.getElementById('balloons-layer');
+        const balloonPalette = [
+            { main: '#ef4444', shine: '#fca5a5' },
+            { main: '#2563eb', shine: '#93c5fd' },
+            { main: '#facc15', shine: '#fef08a' },
+            { main: '#10b981', shine: '#6ee7b7' },
+            { main: '#f97316', shine: '#fdba74' }
+        ];
+
+        function createBalloon(fastDrop = false) {
+            const colorObj = balloonPalette[Math.floor(Math.random() * balloonPalette.length)];
+            const balloonEl = document.createElement('div');
+            balloonEl.className = 'floating-balloon';
+
+            const leftPercent = 4 + Math.random() * 88;
+            const size = 48 + Math.floor(Math.random() * 22);
+            const duration = fastDrop ? (4.2 + Math.random() * 2.4) : (6.5 + Math.random() * 3.5);
+
+            balloonEl.style.left = leftPercent + 'vw';
+            balloonEl.style.width = size + 'px';
+            balloonEl.style.animation = `fallDown ${duration}s linear forwards`;
+
+            balloonEl.innerHTML = `
+                <svg viewBox="0 0 60 85" class="w-full h-auto overflow-visible">
+                    <path d="M30,18 Q26,8 32,3 T28,-4" fill="none" stroke="#e2e8f0" stroke-width="1.6"/>
+                    <ellipse cx="30" cy="48" rx="24" ry="29" fill="${colorObj.main}"/>
+                    <polygon points="26,18 34,18 30,23" fill="${colorObj.main}"/>
+                    <ellipse cx="21" cy="38" rx="5" ry="10" transform="rotate(-22 21 38)" fill="${colorObj.shine}" opacity="0.75"/>
+                </svg>
+            `;
+
+            let popped = false;
+            const popHandler = (e) => {
+                if (popped) return;
+                popped = true;
+                e.stopPropagation();
+                const rect = balloonEl.getBoundingClientRect();
+                playPopSound();
+                createConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+                balloonEl.remove();
+            };
+
+            balloonEl.addEventListener('click', popHandler);
+            balloonEl.addEventListener('touchstart', popHandler, { passive: true });
+
+            balloonsLayer.appendChild(balloonEl);
+            setTimeout(() => {
+                if (balloonEl.parentNode) balloonEl.remove();
+            }, duration * 1000);
+        }
+
+        function spawnExtraBalloons() {
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => createBalloon(true), i * 110);
+            }
+        }
+
+        setInterval(() => createBalloon(false), 1800);
+        window.addEventListener('load', () => {
+            spawnExtraBalloons();
+            setTimeout(() => {
+                createConfettiBurst(window.innerWidth / 2, window.innerHeight / 3, 45);
+            }, 400);
+        });
+
+        /* =========================================================
+           4. ИНТЕРАКТИВНА ТОРТА
+           ========================================================= */
+        let candleLit = true;
+
+        function blowOutCandle() {
+            if (!candleLit) return;
+            candleLit = false;
+
+            const flameGroup = document.getElementById('flame-group');
+            const smokeGroup = document.getElementById('smoke-group');
+            if (flameGroup) flameGroup.classList.add('hidden');
+            if (smokeGroup) {
+                smokeGroup.classList.remove('hidden');
+                smokeGroup.querySelectorAll('.smoke-puff').forEach((puff) => {
+                    puff.style.animation = 'none';
+                    void puff.getBoundingClientRect();
+                    puff.style.animation = '';
+                });
+            }
+            document.getElementById('relight-wrapper').classList.remove('hidden');
+            const blowBtn = document.getElementById('blow-btn');
+            if (blowBtn) blowBtn.classList.add('hidden');
+
+            document.getElementById('cake-hint').textContent = '🎉 Пожеланието за 7-мия рожден ден на Ивайло е изпратено! 🎉';
+            playCelebrationChime();
+
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            createConfettiBurst(w * 0.5, h * 0.45, 70);
+            setTimeout(() => createConfettiBurst(w * 0.25, h * 0.35, 50), 250);
+            setTimeout(() => createConfettiBurst(w * 0.75, h * 0.35, 50), 450);
+        }
+
+        function relightCandle() {
+            candleLit = true;
+            document.getElementById('flame-group').classList.remove('hidden');
+            document.getElementById('smoke-group').classList.add('hidden');
+            document.getElementById('relight-wrapper').classList.add('hidden');
+            const blowBtn = document.getElementById('blow-btn');
+            if (blowBtn) blowBtn.classList.remove('hidden');
+            document.getElementById('cake-hint').textContent = '🎂 Натисни свещичката „7“ за фойерверки!';
+        }
+
+        /* =========================================================
+           5. ЛЕСНО ИЗПРАЩАНЕ / КОПИРАНЕ НА ПОКАНАТА ЗА ГОСТИТЕ
+           ========================================================= */
+        function showShareToast(msg) {
+            const toast = document.getElementById('share-toast');
+            const textEl = document.getElementById('share-toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        async function shareInvitation() {
+            const inviteText =
+`🕷️🎂 ПОКАНА ЗА 7-МИЯ РОЖДЕН ДЕН НА ИВАЙЛО! 🚓🎈
+
+Заповядай да празнуваш с мен,
+7-мия рожден ден!
+Очакват ни игри и забавни маскаради, танци, състезания и изненади!
+
+📅 Кога: Неделя, 20 декември 2026 г. от 14:00 часа
+📍 Къде: Once Upon a Party City, ул. „Скайлер“ 1
+🧦 Пантофки са осигурени на място.
+🍰 Моля, до 15. декември (вторник) да потвърдиш, че тортата с мен ще споделиш!`;
+
+            const shareUrl = window.location.href.startsWith('http') ? window.location.href : '';
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Покана за 7-мия рожден ден на Ивайло!',
+                        text: inviteText,
+                        ...(shareUrl ? { url: shareUrl } : {})
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            const fullCopyText = shareUrl ? `${inviteText}\n\n🔗 ${shareUrl}` : inviteText;
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = fullCopyText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showShareToast('Текстът на поканата е копиран! Постави го във Viber 📋');
+            } catch (e) {
+                showShareToast('Готово за изпращане към гостите! 🎉');
+            }
+        }
+
+        /* =========================================================
+           6. МОДАЛЕН ПРОЗОРЕЦ ЗА ПОТВЪРЖДЕНИЕ (RSVP)
+           ========================================================= */
+        function openRsvpModal() {
+            const modal = document.getElementById('rsvp-modal');
+            const formStep = document.getElementById('rsvp-form-step');
+            const successStep = document.getElementById('rsvp-success-step');
+            const input = document.getElementById('guest-name-input');
+
+            if (formStep) formStep.classList.remove('hidden');
+            if (successStep) successStep.classList.add('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            if (input) setTimeout(() => input.focus(), 100);
+        }
+
+        function closeRsvpModal() {
+            const modal = document.getElementById('rsvp-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmAttendance() {
+            const input = document.getElementById('guest-name-input');
+            const guestName = input ? input.value.trim() : '';
+            const titleEl = document.getElementById('rsvp-thank-you-title');
+
+            if (titleEl) {
+                titleEl.textContent = guestName
+                    ? `Благодарим ти, ${guestName}!`
+                    : 'Благодарим ти, супергерой!';
+            }
+
+            const formStep = document.getElementById('rsvp-form-step');
+            const successStep = document.getElementById('rsvp-success-step');
+            if (formStep) formStep.classList.add('hidden');
+            if (successStep) successStep.classList.remove('hidden');
+
+            const rsvpBtn = document.getElementById('rsvp-btn');
+            if (rsvpBtn) {
+                rsvpBtn.innerHTML = '<span>✅</span><span>ПОТВЪРДЕНО!</span>';
+            }
+
+            playCelebrationChime();
+            createConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 65);
+        }
+    </script>
+</body>
+</html>
